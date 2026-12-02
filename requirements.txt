@@ -1,5 +1,6 @@
 pymupdf>=1.24
-rapidocr_onnxruntime>=1.3
+rapidocr>=3.0
+onnxruntime
 openpyxl>=3.1
 pillow>=10
 numpy

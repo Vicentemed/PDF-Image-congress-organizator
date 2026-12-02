@@ -22,7 +22,7 @@ _ocr_engine = None
 def _ocr():
     global _ocr_engine
     if _ocr_engine is None:
-        from rapidocr_onnxruntime import RapidOCR
+        from rapidocr import RapidOCR
         _ocr_engine = RapidOCR()
     return _ocr_engine
 
@@ -36,12 +36,12 @@ def hash_archivo(ruta: str) -> str:
 
 
 def _ocr_array(img: np.ndarray) -> str:
-    resultado, _ = _ocr()(img)
-    if not resultado:
+    resultado = _ocr()(img)
+    if resultado.boxes is None or resultado.txts is None:
         return ""
     # Ordenar cajas por renglón (y) y luego x para conservar el orden de lectura
     cajas = []
-    for box, texto, _conf in resultado:
+    for box, texto in zip(resultado.boxes, resultado.txts):
         ys = [p[1] for p in box]
         xs = [p[0] for p in box]
         cajas.append((min(ys), min(xs), max(ys) - min(ys), texto))
